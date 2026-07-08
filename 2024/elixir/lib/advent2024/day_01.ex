@@ -1,10 +1,11 @@
 defmodule Advent2024.Day01 do
   def part_1(input) do
-    input
+   input
+    |> String.split("\n")
   end
 
   def part_2(input) do
-    input
+    :todo
   end
 
   def main(data) do
