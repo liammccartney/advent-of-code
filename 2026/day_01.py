@@ -1,29 +1,4 @@
-EXAMPLE = [
-    57,
-    57,
-    55,
-    57,
-    76,
-    78,
-    57,
-    45,
-    43,
-    78,
-    43,
-    76,
-    43,
-    78,
-    57,
-    45,
-    57,
-    76,
-    43,
-    43,
-    76,
-]
-
-
-def freq(data: list[int]) -> dict[int, int]:
+def get_frequency(data: list[int]) -> dict[int, int]:
     freq = {}
     for n in data:
         if freq.get(n):
@@ -32,29 +7,31 @@ def freq(data: list[int]) -> dict[int, int]:
             freq[n] = 1
     return freq
 
-def part_1(data: list[int]) -> int:
-    frequency = freq(data)
-    top_3 = sorted(frequency.items(), key=lambda t: t[1], reverse=True)[0:3]
+
+def main(data: list[int], reverse=False) -> int:
+    frequency = get_frequency(data)
+    first_3 = sorted(frequency.items(), key=lambda t: t[1], reverse=reverse)[0:3]
     total = 1
-    for k, _ in top_3:
+    for k, _ in first_3:
         total = total * k
     return total
 
-def part_2(data: list[int]) -> int:
-    frequency = freq(data)
-    top_3 = sorted(frequency.items(), key=lambda t: t[1])[0:3]
-    total = 1
-    for k, _ in top_3:
-        total = total * k
-    return total
+def parse(is_example=False) -> list[int]:
+    filename = "./day_01_input.txt"
 
-def parse() -> list[int]:
-    with open('./day_01_input.txt', 'r') as f:
+    if is_example:
+        filename = "./day_01_example.txt"
+
+    with open(filename, "r") as f:
         return [int(l) for l in f]
 
 
-
 if __name__ == "__main__":
+    example = parse(is_example=True)
     data = parse()
-    print('Part 1', part_1(data))
-    print('Part 2', part_2(data))
+
+    assert main(example, reverse=True) == 186276
+    assert main(example) == 193050
+
+    print("Part 1", main(data, reverse=True))
+    print("Part 2", main(data))
