@@ -29,7 +29,6 @@ def travel(program: str):
             next_waypoint = next(waypoints)
             total += 1
 
-    waypoints = cycle(WAYPOINTS)
     return total
 
 
